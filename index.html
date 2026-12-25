@@ -328,6 +328,22 @@ input[type="range"] {
     padding: 5px 0;
 }
 
+.spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(8,11,20,.25);
+    border-top-color: #080b14;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    vertical-align: -2px;
+    margin-right: 6px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
 footer {
     text-align: center;
     color: #687185;
@@ -728,12 +744,7 @@ function detectCompatibility() {
 let recognition = null;
 let listening = false;
 let restarting = false;
-
-/*
-Chaque index de résultat possède son propre compteur.
-Cela évite de rejouer le bip simplement parce que le navigateur
-actualise plusieurs fois une transcription provisoire.
-*/
+let starting = false;
 
 let segmentCounts = new Map();
 
@@ -846,7 +857,10 @@ function createRecognition() {
 
     instance.onstart = () => {
         restarting = false;
+        starting = false;
+
         setStatus("Surveillance vocale active", true);
+        updateButtons();
     };
 
     instance.onresult = processTranscript;
@@ -858,7 +872,9 @@ function createRecognition() {
             event.error === "service-not-allowed") {
 
             listening = false;
+            starting = false;
             updateButtons();
+
             setStatus("Accès au microphone refusé", false, true);
 
             document.getElementById("transcript").textContent =
@@ -887,6 +903,10 @@ function createRecognition() {
     return instance;
 }
 
+/* =====================================
+   DÉMARRAGE AVEC CHARGEMENT
+===================================== */
+
 async function startListening() {
     if (isIOS()) {
         detectCompatibility();
@@ -898,15 +918,19 @@ async function startListening() {
         return;
     }
 
-    if (listening) return;
+    if (listening || starting) return;
+
+    const startButton = document.getElementById("startBtn");
+
+    starting = true;
+    startButton.disabled = true;
+    startButton.innerHTML =
+        '<span class="spinner"></span> Démarrage en cours…';
+
+    setStatus("Initialisation de la surveillance...");
 
     try {
         await getAudioContext();
-
-        /*
-        Vérification de l'accès au microphone.
-        Le flux audio n'est pas coupé ni remplacé.
-        */
 
         const stream = await navigator.mediaDevices.getUserMedia({
             audio: true
@@ -934,6 +958,7 @@ async function startListening() {
         console.error(error);
 
         listening = false;
+        starting = false;
         updateButtons();
 
         setStatus("Impossible de démarrer la surveillance", false, true);
@@ -945,6 +970,7 @@ async function startListening() {
 
 function stopListening() {
     listening = false;
+    starting = false;
     restarting = false;
 
     if (recognition) {
@@ -960,10 +986,20 @@ function stopListening() {
 }
 
 function updateButtons() {
-    document.getElementById("startBtn").disabled =
-        !compatible || listening;
+    const startButton = document.getElementById("startBtn");
+    const stopButton = document.getElementById("stopBtn");
 
-    document.getElementById("stopBtn").disabled = !listening;
+    startButton.disabled = !compatible || listening || starting;
+    stopButton.disabled = !listening;
+
+    if (listening) {
+        startButton.innerHTML = "✓ Surveillance active";
+    } else if (starting) {
+        startButton.innerHTML =
+            '<span class="spinner"></span> Démarrage en cours…';
+    } else {
+        startButton.innerHTML = "▶ Démarrer la surveillance";
+    }
 }
 
 /* =====================================
