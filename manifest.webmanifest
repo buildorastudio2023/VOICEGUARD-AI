@@ -1,0 +1,19 @@
+{
+  "name": "VoiceGuard – modération audio en direct",
+  "short_name": "VoiceGuard",
+  "description": "Repère les mots de votre liste dans votre micro, le son de votre PC ou les deux, et lance l'alerte. Transcription locale dans le navigateur.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0f1a",
+  "theme_color": "#0a0f1a",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
