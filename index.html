@@ -3,299 +3,346 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08090d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VoiceGuard AI — Buildora Studio</title>
+<meta name="theme-color" content="#090b11">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg:#08090d;
-  --panel:#11141b;
-  --panel2:#171b24;
-  --border:#252b37;
-  --text:#f4f6fb;
-  --muted:#929bad;
-  --blue:#718cff;
-  --green:#37d99a;
-  --red:#ff6475;
+    --bg: #090b11;
+    --panel: #11151e;
+    --panel2: #171d29;
+    --border: rgba(255,255,255,.08);
+    --text: #f5f7fc;
+    --muted: #8992a5;
+    --blue: #7895ff;
+    --green: #39d99a;
+    --red: #ff6575;
 }
 
-* { box-sizing:border-box; }
+* { box-sizing: border-box; }
 
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-  -webkit-font-smoothing:antialiased;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 50% -20%, rgba(80,110,255,.16), transparent 55%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
 }
 
+button, input { font: inherit; }
+
 header {
-  min-height:76px;
-  padding:15px 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  border-bottom:1px solid var(--border);
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
 }
 
 .brand {
-  font-size:19px;
-  font-weight:800;
-  letter-spacing:1px;
-  white-space:nowrap;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    font-size: 15px;
 }
 
-.brand span { color:var(--blue); }
+.logo {
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: linear-gradient(135deg,#7998ff,#5364d8);
+    font-size: 18px;
+}
 
 .creator {
-  font-size:11px;
-  color:var(--muted);
-  text-align:right;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
 }
 
 .creator a {
-  display:block;
-  color:white;
-  text-decoration:none;
-  margin-top:5px;
+    color: #a9bbff;
+    text-decoration: none;
+    font-weight: 700;
 }
 
 main {
-  max-width:1100px;
-  margin:45px auto;
-  padding:0 20px;
+    max-width: 1050px;
+    width: 90%;
+    margin: 65px auto;
 }
 
 .hero {
-  text-align:center;
-  margin-bottom:35px;
+    text-align: center;
+    margin-bottom: 42px;
 }
 
-.hero h1 {
-  font-size:clamp(28px,5vw,42px);
-  margin:0 0 12px;
-  letter-spacing:-1.5px;
+.eyebrow {
+    color: var(--blue);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(32px,5vw,51px);
+    letter-spacing: -2px;
+    margin: 13px 0;
 }
 
 .hero p {
-  color:var(--muted);
-  line-height:1.7;
-  max-width:650px;
-  margin:auto;
-  font-size:14px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 590px;
+    margin: auto;
 }
 
-.layout {
-  display:grid;
-  grid-template-columns:1.4fr 1fr;
-  gap:18px;
+.panel {
+    background: rgba(17,21,30,.94);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 25px;
+    margin-bottom: 18px;
 }
 
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:23px;
-  min-width:0;
+.panel-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.card h2 {
-  font-size:17px;
-  margin:0 0 20px;
-}
-
-.status {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:20px;
+.status-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
 }
 
 .dot {
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:#687080;
-  flex-shrink:0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #70798b;
 }
 
 .dot.active {
-  background:var(--green);
-  box-shadow:0 0 12px var(--green);
+    background: var(--green);
+    box-shadow: 0 0 12px rgba(57,217,154,.65);
+}
+
+.dot.error { background: var(--red); }
+
+.compatibility {
+    background: rgba(120,149,255,.07);
+    border: 1px solid rgba(120,149,255,.17);
+    border-radius: 12px;
+    padding: 13px 15px;
+    color: #b8c5f8;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.compatibility.bad {
+    background: rgba(255,101,117,.07);
+    border-color: rgba(255,101,117,.2);
+    color: #ff9aa5;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 button {
-  border:0;
-  border-radius:10px;
-  padding:13px 17px;
-  font-family:inherit;
-  font-weight:700;
-  font-size:13px;
-  cursor:pointer;
-  -webkit-appearance:none;
-  touch-action:manipulation;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 19px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+    transition: .2s;
 }
 
 button:disabled {
-  opacity:.45;
-  cursor:not-allowed;
+    opacity: .35;
+    cursor: not-allowed;
 }
 
-.primary { background:var(--blue); color:white; }
-.secondary { background:var(--panel2); color:white; border:1px solid var(--border); }
-.danger { background:#351b24; color:#ff8793; border:1px solid #63303c; }
-
-.actions {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
+.primary {
+    background: var(--blue);
+    color: #080b14;
 }
 
-textarea, input {
-  width:100%;
-  background:#0b0e14;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:12px;
-  font:inherit;
-  outline:none;
+.primary:hover:not(:disabled) {
+    background: #9aafff;
+    transform: translateY(-1px);
 }
 
-textarea:focus, input:focus { border-color:var(--blue); }
+.secondary {
+    background: var(--panel2);
+    color: white;
+    border: 1px solid var(--border);
+}
 
-textarea {
-  height:105px;
-  resize:vertical;
+.danger {
+    background: rgba(255,101,117,.12);
+    color: #ff8794;
+    border: 1px solid rgba(255,101,117,.2);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
 }
 
 label {
-  display:block;
-  color:var(--muted);
-  font-size:12px;
-  margin:18px 0 8px;
+    color: #aeb7c9;
+    font-size: 12px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 9px;
+}
+
+input[type="text"], input[type="number"] {
+    width: 100%;
+    background: #0b0e15;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    color: white;
+    outline: none;
+    font-size: 13px;
+}
+
+input:focus {
+    border-color: var(--blue);
 }
 
 .range-line {
-  display:flex;
-  align-items:center;
-  gap:12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
 }
 
-.range-line input {
-  padding:0;
-  accent-color:var(--blue);
-  min-width:0;
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--blue);
+    cursor: pointer;
 }
 
-.range-line span {
-  min-width:55px;
-  text-align:right;
-  font-size:12px;
+.setting {
+    margin-bottom: 23px;
+}
+
+.add-row {
+    display: flex;
+    gap: 9px;
+}
+
+.add-row input { flex: 1; }
+
+.word-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.word {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 11px;
+    background: #20283a;
+    border: 1px solid rgba(120,149,255,.15);
+    border-radius: 8px;
+    color: #cbd5ff;
+    font-size: 12px;
+}
+
+.remove-word {
+    background: transparent;
+    color: #ff8591;
+    padding: 0;
+    font-size: 16px;
 }
 
 .transcript {
-  background:#0b0e14;
-  border:1px solid var(--border);
-  padding:15px;
-  border-radius:12px;
-  min-height:110px;
-  color:#c8ceda;
-  font-size:14px;
-  line-height:1.7;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
-}
-
-.alert {
-  margin-top:14px;
-  padding:12px;
-  border-radius:10px;
-  background:#25151b;
-  color:#ff8793;
-  font-size:13px;
-  display:none;
-}
-
-.notice {
-  margin-top:14px;
-  padding:13px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-  overflow-wrap:anywhere;
+    min-height: 100px;
+    background: #0b0e15;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 16px;
+    color: #b8c1d2;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
 .log {
-  max-height:180px;
-  overflow:auto;
-  font-size:12px;
-  color:var(--muted);
+    max-height: 180px;
+    overflow-y: auto;
 }
 
-.log div {
-  padding:8px 0;
-  border-bottom:1px solid var(--border);
+.log-entry {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    font-size: 12px;
+    color: #c3cada;
 }
 
-.save-status {
-  font-size:11px;
-  color:var(--green);
-  margin-top:12px;
+.log-entry span:last-child {
+    color: var(--muted);
+    white-space: nowrap;
 }
 
-.feature-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-  margin-top:18px;
-}
-
-.feature {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:18px;
-}
-
-.feature strong { font-size:13px; }
-
-.feature p {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.6;
+.empty {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 5px 0;
 }
 
 footer {
-  text-align:center;
-  color:#687080;
-  font-size:12px;
-  padding:35px 15px;
+    text-align: center;
+    color: #687185;
+    font-size: 11px;
+    padding: 20px;
+    line-height: 1.8;
 }
 
-@media(max-width:750px) {
-  header { padding:15px 18px; }
-  main { margin:30px auto; padding:0 14px; }
-  .layout { grid-template-columns:1fr; }
-  .feature-grid { grid-template-columns:1fr; }
-  .card { padding:19px; }
-  .actions button { flex:1; }
-  .creator { font-size:10px; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto !important;
-    transition:none !important;
-  }
+@media(max-width:700px) {
+    header { padding: 0 5%; }
+    main { margin: 40px auto; }
+    .grid { grid-template-columns: 1fr; }
+    .panel { padding: 19px; }
+    .creator { font-size: 10px; }
+    h1 { letter-spacing: -1px; }
 }
 </style>
 </head>
@@ -303,585 +350,639 @@ footer {
 <body>
 
 <header>
-  <div class="brand">VOICEGUARD <span>AI</span></div>
+    <div class="brand">
+        <div class="logo">V</div>
+        VOICEGUARD AI
+    </div>
 
-  <div class="creator">
-    Un projet créé par Buildora Studio
-    <a href="https://buildorastudio2023.github.io/Store/"
-       target="_blank" rel="noopener">
-       Site officiel ↗
-    </a>
-  </div>
+    <div class="creator">
+        Un projet créé par<br>
+        <a href="https://buildorastudio2023.github.io/Store/" target="_blank" rel="noopener">
+            BUILDORA STUDIO ↗
+        </a>
+    </div>
 </header>
 
 <main>
 
-<section class="hero">
-  <h1>Gardez le contrôle. Même en direct.</h1>
-  <p>
-    VoiceGuard AI est un logiciel de modération audio conçu pour les streamers.
-    Détectez les mots interdits et déclenchez automatiquement un signal sonore.
-  </p>
-</section>
+    <section class="hero">
+        <div class="eyebrow">Audio moderation system</div>
+        <h1>Gardez le contrôle.<br>Même en direct.</h1>
+        <p>
+            VoiceGuard AI détecte automatiquement les mots interdits
+            prononcés dans votre microphone et déclenche un signal sonore
+            personnalisable pour protéger vos lives.
+        </p>
+    </section>
 
-<div class="layout">
+    <section class="panel">
+        <div class="panel-title">
+            <span>Centre de contrôle</span>
+            <span style="color:var(--blue);font-size:11px;">LIVE MONITORING</span>
+        </div>
 
-  <section class="card">
-    <h2>Surveillance audio</h2>
+        <div class="status-line">
+            <div class="dot" id="statusDot"></div>
+            <span id="statusText">Système en attente</span>
+        </div>
 
-    <div class="status">
-      <span class="dot" id="statusDot"></span>
-      <span id="statusText">Microphone désactivé</span>
+        <div class="compatibility" id="compatibility">
+            Vérification de la compatibilité de votre navigateur...
+        </div>
+
+        <div class="buttons">
+            <button class="primary" id="startBtn" onclick="startListening()">
+                ▶ Démarrer la surveillance
+            </button>
+            <button class="danger" id="stopBtn" onclick="stopListening()" disabled>
+                ■ Arrêter
+            </button>
+        </div>
+    </section>
+
+    <div class="grid">
+
+        <section class="panel">
+            <div class="panel-title">Mots à censurer</div>
+
+            <label for="wordInput">Ajouter un mot ou une expression</label>
+            <div class="add-row">
+                <input id="wordInput" type="text" placeholder="Exemple : insulte">
+                <button class="primary" onclick="addWord()">Ajouter</button>
+            </div>
+
+            <div class="word-list" id="wordList"></div>
+
+            <p style="font-size:11px;color:var(--muted);margin-top:15px;">
+                Les mots enregistrés restent disponibles après fermeture
+                et réouverture de la page.
+            </p>
+        </section>
+
+        <section class="panel">
+            <div class="panel-title">Personnalisation du signal</div>
+
+            <div class="setting">
+                <div class="range-line">
+                    <label for="volume">Volume du bip</label>
+                    <span id="volumeValue">95 %</span>
+                </div>
+                <input id="volume" type="range" min="1" max="100" value="95">
+            </div>
+
+            <div class="setting">
+                <div class="range-line">
+                    <label for="duration">Durée du bip</label>
+                    <span id="durationValue">1000 ms</span>
+                </div>
+                <input id="duration" type="range" min="100" max="5000" step="100" value="1000">
+            </div>
+
+            <div class="setting">
+                <div class="range-line">
+                    <label for="frequency">Fréquence</label>
+                    <span id="frequencyValue">1000 Hz</span>
+                </div>
+                <input id="frequency" type="range" min="500" max="3000" step="50" value="1000">
+            </div>
+
+            <button class="secondary" onclick="testBeep()">♪ Tester le signal</button>
+        </section>
+
     </div>
 
-    <div class="actions">
-      <button class="primary" id="startBtn">
-        Activer le microphone
-      </button>
+    <section class="panel">
+        <div class="panel-title">Transcription en direct</div>
+        <div class="transcript" id="transcript">
+            En attente de reconnaissance vocale...
+        </div>
+    </section>
 
-      <button class="danger" id="stopBtn" disabled>
-        Arrêter
-      </button>
-    </div>
-
-    <div class="notice" id="compatibility">
-      Vérification de la compatibilité du navigateur...
-    </div>
-
-    <label>Transcription en direct</label>
-    <div class="transcript" id="transcript">
-      En attente du microphone...
-    </div>
-
-    <div class="alert" id="alert"></div>
-
-    <label>Historique des détections</label>
-    <div class="log" id="log">
-      Aucune détection pour le moment.
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Configuration de la censure</h2>
-
-    <label>Mots interdits (séparés par des virgules)</label>
-    <textarea id="words" placeholder="Exemple : insulte, interdit, exemple"></textarea>
-
-    <label>Volume du bip</label>
-    <div class="range-line">
-      <input id="volume" type="range" min="1" max="100" value="95">
-      <span id="volumeValue">95%</span>
-    </div>
-
-    <label>Durée du bip</label>
-    <div class="range-line">
-      <input id="duration" type="range" min="100" max="5000" step="100" value="1000">
-      <span id="durationValue">1 s</span>
-    </div>
-
-    <label>Fréquence du bip</label>
-    <div class="range-line">
-      <input id="frequency" type="range" min="500" max="3000" step="50" value="1000">
-      <span id="frequencyValue">1000 Hz</span>
-    </div>
-
-    <div class="actions" style="margin-top:22px">
-      <button class="secondary" id="testBtn">Tester le bip</button>
-      <button class="secondary" id="saveBtn">Enregistrer</button>
-    </div>
-
-    <div class="save-status" id="saveStatus">
-      ✓ Sauvegarde automatique activée
-    </div>
-
-    <p>
-      <small>
-        Le bip est joué par-dessus les autres sons. VoiceGuard ne coupe pas
-        l'audio de ton stream.
-      </small>
-    </p>
-  </section>
-
-</div>
-
-<div class="feature-grid">
-  <div class="feature">
-    <strong>01 — Écoute en direct</strong>
-    <p>Surveillance du microphone avec reconnaissance vocale compatible si disponible.</p>
-  </div>
-
-  <div class="feature">
-    <strong>02 — Censure automatique</strong>
-    <p>Détection des mots interdits et déclenchement du bip.</p>
-  </div>
-
-  <div class="feature">
-    <strong>03 — Personnalisation</strong>
-    <p>Configure le volume, la durée et la fréquence du signal.</p>
-  </div>
-</div>
+    <section class="panel">
+        <div class="panel-title">
+            <span>Historique des détections</span>
+            <button class="secondary" onclick="clearLog()" style="padding:8px 12px;">
+                Effacer
+            </button>
+        </div>
+        <div class="log" id="log">
+            <div class="empty">Aucune détection pour le moment.</div>
+        </div>
+    </section>
 
 </main>
 
 <footer>
-  VOICEGUARD AI · Créé par Buildora Studio
+    VOICEGUARD AI · Un projet créé par Buildora Studio<br>
+    Les paramètres sont sauvegardés localement dans votre navigateur.
 </footer>
 
 <script>
-const $ = id => document.getElementById(id);
+/* =====================================
+   CONFIGURATION ET SAUVEGARDE
+===================================== */
 
-const STORAGE_KEY = 'voiceguard_safari_settings_v3';
+const STORAGE_KEY = "voiceguard_buildora_settings_v1";
 
-let recognition = null;
-let audioContext = null;
-let activeOscillator = null;
-let activeGain = null;
-let beepEnd = 0;
-let isListening = false;
-let restartTimer = null;
-let manuallyStopped = false;
+const defaultSettings = {
+    words: [],
+    volume: 95,
+    duration: 1000,
+    frequency: 1000
+};
 
-const segmentCounts = new Map();
+let settings = { ...defaultSettings };
 
-const SpeechRecognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition ||
-  null;
+function loadSettings() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
 
-// -------------------------------
-// COMPATIBILITÉ
-// -------------------------------
+        if (saved && typeof saved === "object") {
+            settings = {
+                ...defaultSettings,
+                ...saved,
+                words: Array.isArray(saved.words) ? saved.words : []
+            };
+        }
+    } catch (error) {
+        console.warn("Impossible de charger les paramètres.", error);
+    }
 
-function checkCompatibility() {
-  const secure = window.isSecureContext;
-  const hasSpeech = !!SpeechRecognition;
-  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+    document.getElementById("volume").value = settings.volume;
+    document.getElementById("duration").value = settings.duration;
+    document.getElementById("frequency").value = settings.frequency;
 
-  if (!secure) {
-    $('compatibility').textContent =
-      'Attention : ouvre VoiceGuard depuis une adresse HTTPS. Les fonctions microphone peuvent être bloquées sur une page non sécurisée.';
-    return;
-  }
-
-  if (hasSpeech) {
-    $('compatibility').textContent =
-      isSafari
-      ? 'Safari détecté : une interface de reconnaissance vocale est disponible. Son fonctionnement dépend de la version d’iOS.'
-      : 'Navigateur compatible : reconnaissance vocale disponible.';
-  } else {
-    $('compatibility').textContent =
-      'Reconnaissance vocale indisponible sur ce navigateur. Le microphone seul ne suffit pas pour identifier les mots. Une solution de transcription externe sera nécessaire.';
-  }
-}
-
-// -------------------------------
-// SAUVEGARDE
-// -------------------------------
-
-function updateLabels() {
-  $('volumeValue').textContent = $('volume').value + '%';
-  $('durationValue').textContent =
-    (Number($('duration').value) / 1000) + ' s';
-  $('frequencyValue').textContent =
-    $('frequency').value + ' Hz';
+    updateSettingLabels();
+    renderWords();
 }
 
 function saveSettings() {
-  const settings = {
-    words: $('words').value,
-    volume: $('volume').value,
-    duration: $('duration').value,
-    frequency: $('frequency').value
-  };
-
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-    $('saveStatus').textContent =
-      '✓ Réglages enregistrés automatiquement';
-  } catch (error) {
-    $('saveStatus').textContent =
-      'Impossible de sauvegarder les réglages';
-  }
-}
-
-function loadSettings() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-
-    if (saved) {
-      if (typeof saved.words === 'string') {
-        $('words').value = saved.words;
-      }
-
-      if (saved.volume !== undefined) {
-        $('volume').value = saved.volume;
-      }
-
-      if (saved.duration !== undefined) {
-        $('duration').value = saved.duration;
-      }
-
-      if (saved.frequency !== undefined) {
-        $('frequency').value = saved.frequency;
-      }
-    } else {
-      $('words').value = 'insulte, exemple, interdit';
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    } catch (error) {
+        console.warn("Impossible de sauvegarder les paramètres.", error);
     }
-  } catch (error) {
-    $('words').value = 'insulte, exemple, interdit';
-  }
-
-  updateLabels();
 }
 
-// -------------------------------
-// CONFIGURATION
-// -------------------------------
-
-function getWords() {
-  return $('words').value
-    .split(',')
-    .map(word => word.trim().toLocaleLowerCase('fr-FR'))
-    .filter(Boolean);
+function updateSettingLabels() {
+    document.getElementById("volumeValue").textContent = settings.volume + " %";
+    document.getElementById("durationValue").textContent = settings.duration + " ms";
+    document.getElementById("frequencyValue").textContent = settings.frequency + " Hz";
 }
 
-function getSettings() {
-  return {
-    volume: Number($('volume').value) / 100,
-    duration: Number($('duration').value) / 1000,
-    frequency: Number($('frequency').value)
-  };
+/* =====================================
+   GESTION DES MOTS INTERDITS
+===================================== */
+
+function normalizeWord(word) {
+    return word.trim().toLocaleLowerCase("fr-FR");
 }
 
-// -------------------------------
-// SIGNAL SONORE
-// -------------------------------
+function addWord() {
+    const input = document.getElementById("wordInput");
+    const word = input.value.trim();
 
-async function prepareAudio() {
-  if (!audioContext) {
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
+    if (!word) return;
+
+    const normalized = normalizeWord(word);
+
+    if (settings.words.some(w => normalizeWord(w) === normalized)) {
+        input.value = "";
+        return;
+    }
+
+    settings.words.push(word);
+    input.value = "";
+
+    saveSettings();
+    renderWords();
+}
+
+function removeWord(index) {
+    settings.words.splice(index, 1);
+    saveSettings();
+    renderWords();
+}
+
+function renderWords() {
+    const container = document.getElementById("wordList");
+    container.innerHTML = "";
+
+    if (settings.words.length === 0) {
+        container.innerHTML = '<div class="empty">Aucun mot enregistré.</div>';
+        return;
+    }
+
+    settings.words.forEach((word, index) => {
+        const item = document.createElement("div");
+        item.className = "word";
+
+        const text = document.createElement("span");
+        text.textContent = word;
+
+        const remove = document.createElement("button");
+        remove.className = "remove-word";
+        remove.textContent = "×";
+        remove.title = "Supprimer ce mot";
+        remove.onclick = () => removeWord(index);
+
+        item.appendChild(text);
+        item.appendChild(remove);
+        container.appendChild(item);
+    });
+}
+
+document.getElementById("wordInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") addWord();
+});
+
+/* =====================================
+   PARAMÈTRES AUDIO
+===================================== */
+
+["volume", "duration", "frequency"].forEach(id => {
+    document.getElementById(id).addEventListener("input", event => {
+        settings[id] = Number(event.target.value);
+        updateSettingLabels();
+        saveSettings();
+    });
+});
+
+/* =====================================
+   SIGNAL SONORE
+===================================== */
+
+let audioContext = null;
+
+async function getAudioContext() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
 
     if (!AudioContextClass) {
-      throw new Error('Audio non pris en charge par ce navigateur.');
+        throw new Error("Audio Web non disponible.");
     }
 
-    audioContext = new AudioContextClass();
-  }
+    if (!audioContext) {
+        audioContext = new AudioContextClass();
+    }
 
-  if (audioContext.state === 'suspended') {
-    await audioContext.resume();
-  }
+    if (audioContext.state === "suspended") {
+        await audioContext.resume();
+    }
+
+    return audioContext;
 }
 
 async function playBeep() {
-  try {
-    await prepareAudio();
+    try {
+        const context = await getAudioContext();
 
-    const settings = getSettings();
-    const now = audioContext.currentTime;
-    const newEnd = now + settings.duration;
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
 
-    if (activeOscillator && beepEnd > now) {
-      activeGain.gain.setTargetAtTime(
-        settings.volume, now, 0.01
-      );
+        oscillator.type = "sine";
+        oscillator.frequency.value = Number(settings.frequency);
 
-      activeOscillator.frequency.setValueAtTime(
-        settings.frequency, now
-      );
+        gain.gain.setValueAtTime(
+            Math.max(0.001, Number(settings.volume) / 100),
+            context.currentTime
+        );
 
-      beepEnd = Math.max(beepEnd, newEnd);
-      activeOscillator.stop(beepEnd);
-      return;
+        gain.gain.setValueAtTime(
+            0,
+            context.currentTime + Number(settings.duration) / 1000
+        );
+
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+
+        oscillator.start(context.currentTime);
+        oscillator.stop(
+            context.currentTime + Number(settings.duration) / 1000 + 0.02
+        );
+
+    } catch (error) {
+        console.error("Erreur audio :", error);
     }
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = 'sine';
-    oscillator.frequency.value = settings.frequency;
-    gain.gain.value = settings.volume;
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    activeOscillator = oscillator;
-    activeGain = gain;
-    beepEnd = newEnd;
-
-    oscillator.onended = () => {
-      if (activeOscillator === oscillator) {
-        activeOscillator = null;
-        activeGain = null;
-        beepEnd = 0;
-      }
-    };
-
-    oscillator.start(now);
-    oscillator.stop(newEnd);
-
-  } catch (error) {
-    $('statusText').textContent =
-      'Erreur audio : ' + error.message;
-  }
 }
 
-// -------------------------------
-// HISTORIQUE
-// -------------------------------
+function testBeep() {
+    playBeep();
+}
+
+/* =====================================
+   COMPATIBILITÉ NAVIGATEUR
+===================================== */
+
+const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function isIOS() {
+    return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function isSafariDesktop() {
+    return /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(
+        navigator.userAgent
+    );
+}
+
+let compatible = false;
+
+function detectCompatibility() {
+    const message = document.getElementById("compatibility");
+    const startButton = document.getElementById("startBtn");
+
+    if (isIOS()) {
+        compatible = false;
+        message.className = "compatibility bad";
+        message.textContent =
+            "Appareil iOS non compatible. VoiceGuard AI ne prend actuellement pas en charge la reconnaissance vocale sur iPhone et iPad. Utilisez un ordinateur pour démarrer la surveillance.";
+    }
+    else if (!SpeechRecognition) {
+        compatible = false;
+        message.className = "compatibility bad";
+        message.textContent =
+            "Reconnaissance vocale indisponible. Votre navigateur ne propose pas l'API nécessaire. Essayez un navigateur compatible sur ordinateur.";
+    }
+    else if (isSafariDesktop()) {
+        compatible = true;
+        message.className = "compatibility";
+        message.textContent =
+            "Safari sur ordinateur détecté. La surveillance est autorisée si la reconnaissance vocale est fonctionnelle dans votre version de Safari.";
+    }
+    else {
+        compatible = true;
+        message.className = "compatibility";
+        message.textContent =
+            "Navigateur compatible détecté. Vous pouvez démarrer la surveillance vocale.";
+    }
+
+    startButton.disabled = !compatible;
+}
+
+/* =====================================
+   RECONNAISSANCE VOCALE
+===================================== */
+
+let recognition = null;
+let listening = false;
+let restarting = false;
+
+/*
+Chaque index de résultat possède son propre compteur.
+Cela évite de rejouer le bip simplement parce que le navigateur
+actualise plusieurs fois une transcription provisoire.
+*/
+
+let segmentCounts = new Map();
+
+function setStatus(text, active = false, error = false) {
+    document.getElementById("statusText").textContent = text;
+
+    const dot = document.getElementById("statusDot");
+    dot.className = "dot";
+
+    if (active) dot.classList.add("active");
+    if (error) dot.classList.add("error");
+}
+
+function countOccurrences(text, word) {
+    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    try {
+        const regex = new RegExp(
+            "(^|[^\\p{L}\\p{N}_])" + escaped + "(?=$|[^\\p{L}\\p{N}_])",
+            "giu"
+        );
+
+        return [...text.matchAll(regex)].length;
+    } catch {
+        const regex = new RegExp(
+            "(^|\\W)" + escaped + "(?=$|\\W)",
+            "gi"
+        );
+
+        return [...text.matchAll(regex)].length;
+    }
+}
 
 function logDetection(word) {
-  const log = $('log');
+    const log = document.getElementById("log");
 
-  if (log.textContent.includes('Aucune détection')) {
-    log.innerHTML = '';
-  }
+    const empty = log.querySelector(".empty");
+    if (empty) empty.remove();
 
-  const line = document.createElement('div');
+    const entry = document.createElement("div");
+    entry.className = "log-entry";
 
-  line.textContent =
-    new Date().toLocaleTimeString('fr-FR') +
-    ' — Mot détecté : "' + word + '"';
+    const detected = document.createElement("span");
+    detected.textContent = "Mot détecté : " + word;
 
-  log.prepend(line);
+    const time = document.createElement("span");
+    time.textContent = new Date().toLocaleTimeString("fr-FR");
 
-  $('alert').style.display = 'block';
-  $('alert').textContent =
-    'Mot interdit détecté : "' + word +
-    '" — Bip de censure déclenché.';
+    entry.appendChild(detected);
+    entry.appendChild(time);
 
-  playBeep();
-}
+    log.prepend(entry);
 
-// -------------------------------
-// DÉTECTION DES MOTS
-// -------------------------------
-
-function countWords(text, words) {
-  const counts = new Map();
-  const normalized = text.toLocaleLowerCase('fr-FR');
-
-  for (const word of words) {
-    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-    const regex = new RegExp(
-      '(^|[^\\p{L}\\p{N}_])' +
-      escaped +
-      '(?=$|[^\\p{L}\\p{N}_])',
-      'giu'
-    );
-
-    const matches = normalized.match(regex);
-
-    counts.set(word, matches ? matches.length : 0);
-  }
-
-  return counts;
-}
-
-function processResult(result, index) {
-  const words = getWords();
-  const counts = countWords(result[0].transcript, words);
-  const previous = segmentCounts.get(index) || new Map();
-
-  for (const word of words) {
-    const currentCount = counts.get(word) || 0;
-    const previousCount = previous.get(word) || 0;
-
-    for (let i = previousCount; i < currentCount; i++) {
-      logDetection(word);
+    while (log.children.length > 50) {
+        log.lastElementChild.remove();
     }
-  }
-
-  segmentCounts.set(index, counts);
 }
 
-// -------------------------------
-// RECONNAISSANCE VOCALE
-// -------------------------------
+function processTranscript(event) {
+    let fullTranscript = "";
+    let interimTranscript = "";
 
-function updateListeningStatus(message, active) {
-  $('statusText').textContent = message;
-  $('statusDot').classList.toggle('active', !!active);
-  $('startBtn').disabled = !!active;
-  $('stopBtn').disabled = !active;
-}
-
-function startListening() {
-  if (!window.isSecureContext) {
-    alert('VoiceGuard doit être ouvert depuis une adresse HTTPS.');
-    return;
-  }
-
-  if (!SpeechRecognition) {
-    $('statusText').textContent =
-      'Reconnaissance vocale non disponible';
-
-    $('compatibility').textContent =
-      'Ce navigateur ne propose pas de moteur SpeechRecognition compatible. Pour activer la détection sur cet iPhone, il faudra intégrer un moteur de transcription externe.';
-
-    alert(
-      'La reconnaissance vocale n’est pas disponible dans cette version de Safari. Le microphone ne peut pas identifier les mots sans moteur de transcription.'
-    );
-
-    return;
-  }
-
-  if (isListening) return;
-
-  manuallyStopped = false;
-  clearTimeout(restartTimer);
-
-  try {
-    recognition = new SpeechRecognition();
-
-    recognition.lang = 'fr-FR';
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    recognition.maxAlternatives = 1;
-
-    recognition.onstart = () => {
-      isListening = true;
-      segmentCounts.clear();
-
-      updateListeningStatus(
-        'Microphone actif — surveillance en cours',
-        true
-      );
-    };
-
-    recognition.onresult = event => {
-      let fullTranscript = '';
-
-      for (let i = 0; i < event.results.length; i++) {
+    for (let i = 0; i < event.results.length; i++) {
         const result = event.results[i];
+        const text = result[0].transcript;
 
-        fullTranscript += result[0].transcript + ' ';
-
-        if (i >= event.resultIndex) {
-          processResult(result, i);
+        if (result.isFinal) {
+            fullTranscript += text + " ";
+        } else {
+            interimTranscript += text + " ";
         }
-      }
 
-      $('transcript').textContent =
-        fullTranscript.trim() || 'En attente de parole...';
+        const segmentKey = i;
+        const previousCounts = segmentCounts.get(segmentKey) || {};
+
+        settings.words.forEach(word => {
+            const count = countOccurrences(text, word);
+            const previousCount = previousCounts[normalizeWord(word)] || 0;
+
+            if (count > previousCount) {
+                const newOccurrences = count - previousCount;
+
+                for (let n = 0; n < newOccurrences; n++) {
+                    playBeep();
+                    logDetection(word);
+                }
+
+                previousCounts[normalizeWord(word)] = count;
+            }
+        });
+
+        segmentCounts.set(segmentKey, previousCounts);
+    }
+
+    const displayed = (fullTranscript + interimTranscript).trim();
+
+    document.getElementById("transcript").textContent =
+        displayed || "En attente de transcription...";
+}
+
+function createRecognition() {
+    if (!SpeechRecognition) return null;
+
+    const instance = new SpeechRecognition();
+
+    instance.lang = "fr-FR";
+    instance.continuous = true;
+    instance.interimResults = true;
+    instance.maxAlternatives = 1;
+
+    instance.onstart = () => {
+        restarting = false;
+        setStatus("Surveillance vocale active", true);
     };
 
-    recognition.onerror = event => {
-      const messages = {
-        'not-allowed': 'Autorisation microphone refusée',
-        'service-not-allowed': 'Service vocal interdit',
-        'audio-capture': 'Microphone introuvable',
-        'network': 'Erreur de connexion au service vocal',
-        'no-speech': 'Aucune parole détectée',
-        'language-not-supported': 'Langue française non prise en charge',
-        'aborted': 'Reconnaissance interrompue'
-      };
+    instance.onresult = processTranscript;
 
-      const message =
-        messages[event.error] || 'Erreur : ' + event.error;
+    instance.onerror = event => {
+        console.error("Erreur reconnaissance vocale :", event.error);
 
-      updateListeningStatus(message, false);
+        if (event.error === "not-allowed" ||
+            event.error === "service-not-allowed") {
 
-      if (
-        event.error === 'not-allowed' ||
-        event.error === 'service-not-allowed' ||
-        event.error === 'audio-capture' ||
-        event.error === 'language-not-supported'
-      ) {
-        manuallyStopped = true;
-        isListening = false;
-      }
+            listening = false;
+            updateButtons();
+            setStatus("Accès au microphone refusé", false, true);
+
+            document.getElementById("transcript").textContent =
+                "Autorisez l'accès au microphone dans les paramètres de votre navigateur.";
+        }
     };
 
-    recognition.onend = () => {
-      if (manuallyStopped) {
-        isListening = false;
-        updateListeningStatus('Microphone désactivé', false);
+    instance.onend = () => {
+        if (listening && !restarting) {
+            restarting = true;
+
+            setTimeout(() => {
+                if (!listening) return;
+
+                try {
+                    segmentCounts = new Map();
+                    instance.start();
+                } catch (error) {
+                    restarting = false;
+                    console.warn("Redémarrage impossible :", error);
+                }
+            }, 500);
+        }
+    };
+
+    return instance;
+}
+
+async function startListening() {
+    if (isIOS()) {
+        detectCompatibility();
         return;
-      }
+    }
 
-      // Safari peut arrêter la reconnaissance spontanément.
-      // On tente de la relancer tant que l'utilisateur n'a pas arrêté.
-      restartTimer = setTimeout(() => {
-        if (!manuallyStopped && recognition) {
-          try {
-            recognition.start();
-          } catch (error) {
-            isListening = false;
-            updateListeningStatus(
-              'Reconnaissance interrompue — réessaie',
-              false
-            );
-          }
+    if (!compatible || !SpeechRecognition) {
+        detectCompatibility();
+        return;
+    }
+
+    if (listening) return;
+
+    try {
+        await getAudioContext();
+
+        /*
+        Vérification de l'accès au microphone.
+        Le flux audio n'est pas coupé ni remplacé.
+        */
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        stream.getTracks().forEach(track => track.stop());
+
+        segmentCounts = new Map();
+        recognition = createRecognition();
+
+        if (!recognition) {
+            throw new Error("Reconnaissance vocale indisponible.");
         }
-      }, 700);
-    };
 
-    // Appel effectué directement depuis le clic de l'utilisateur.
-    recognition.start();
+        listening = true;
+        restarting = false;
+        updateButtons();
 
-    prepareAudio().catch(() => {});
+        document.getElementById("transcript").textContent =
+            "Écoute du microphone en cours...";
 
-  } catch (error) {
-    isListening = false;
+        recognition.start();
 
-    updateListeningStatus(
-      'Impossible de démarrer la reconnaissance',
-      false
-    );
+    } catch (error) {
+        console.error(error);
 
-    alert('Erreur : ' + error.message);
-  }
+        listening = false;
+        updateButtons();
+
+        setStatus("Impossible de démarrer la surveillance", false, true);
+
+        document.getElementById("transcript").textContent =
+            "Vérifiez les autorisations du microphone et assurez-vous que la page utilise HTTPS.";
+    }
 }
 
 function stopListening() {
-  manuallyStopped = true;
-  isListening = false;
+    listening = false;
+    restarting = false;
 
-  clearTimeout(restartTimer);
+    if (recognition) {
+        try {
+            recognition.stop();
+        } catch (error) {
+            console.warn(error);
+        }
+    }
 
-  if (recognition) {
-    recognition.onend = null;
-
-    try {
-      recognition.stop();
-    } catch (error) {}
-
-    recognition = null;
-  }
-
-  updateListeningStatus('Microphone désactivé', false);
-  $('transcript').textContent = 'Surveillance arrêtée.';
+    updateButtons();
+    setStatus("Surveillance arrêtée");
 }
 
-// -------------------------------
-// ÉVÉNEMENTS
-// -------------------------------
+function updateButtons() {
+    document.getElementById("startBtn").disabled =
+        !compatible || listening;
 
-$('startBtn').addEventListener('click', startListening);
-$('stopBtn').addEventListener('click', stopListening);
+    document.getElementById("stopBtn").disabled = !listening;
+}
 
-$('testBtn').addEventListener('click', async () => {
-  await playBeep();
-});
+/* =====================================
+   HISTORIQUE
+===================================== */
 
-$('saveBtn').addEventListener('click', saveSettings);
+function clearLog() {
+    document.getElementById("log").innerHTML =
+        '<div class="empty">Aucune détection pour le moment.</div>';
+}
 
-['words', 'volume', 'duration', 'frequency'].forEach(id => {
-  $(id).addEventListener('input', () => {
-    updateLabels();
-    saveSettings();
-  });
-});
-
-// -------------------------------
-// INITIALISATION
-// -------------------------------
+/* =====================================
+   INITIALISATION
+===================================== */
 
 loadSettings();
-checkCompatibility();
+detectCompatibility();
+updateButtons();
+
 </script>
 
 </body>
