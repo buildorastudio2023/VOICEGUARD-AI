@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoiceGuard — modération audio en direct · Buildora Studio</title>
+  <meta name="description" content="VoiceGuard repère les mots que vous avez listés dans votre microphone et déclenche l'alerte de votre choix. 100 % dans le navigateur, sans compte ni serveur.">
+  <meta name="theme-color" content="#0b0c0f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.4 4.4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.5 5.5h5v5M18.5 5.5L11 13M10 6.5H6.5a1.5 1.5 0 00-1.5 1.5v9.5A1.5 1.5 0 006.5 19H16a1.5 1.5 0 001.5-1.5V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4.5 9.5v5h3.6l4.4 3.6V5.9L8.1 9.5H4.5zM15.5 9a4.4 4.4 0 010 6M17.8 6.6a7.6 7.6 0 010 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.8v2.2M12 19v2.2M4.3 5.6l1.6 1.6M18.1 17.8l1.6 1.6M2.8 12H5M19 12h2.2M4.3 18.4l1.6-1.6M18.1 6.2l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A7.6 7.6 0 019.8 4.5a7.8 7.8 0 109.7 9.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5M8.8 20.5h6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 17v2.5h14V17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <div class="container head-inner">
+      <a class="brand" href="#top" aria-label="VoiceGuard — retour en haut">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect class="mark-bg" width="40" height="40" rx="11"/>
+          <g class="mark-bars">
+            <rect x="8" y="16" width="3.6" height="8" rx="1.8"/>
+            <rect x="13.5" y="12" width="3.6" height="16" rx="1.8"/>
+            <rect x="19" y="8" width="3.6" height="24" rx="1.8"/>
+            <rect x="24.5" y="12" width="3.6" height="16" rx="1.8"/>
+            <rect x="30" y="16" width="3.6" height="8" rx="1.8"/>
+          </g>
+        </svg>
+        <span class="brand-text">
+          <strong>VoiceGuard</strong>
+          <small>par Buildora Studio</small>
+        </span>
+      </a>
+      <div class="head-actions">
+        <button id="installBtn" class="btn btn-ghost btn-icon" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-install"></use></svg><span>Installer</span>
+        </button>
+        <button id="themeBtn" class="btn btn-ghost btn-icon" type="button" aria-label="Passer en thème clair" title="Passer en thème clair">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use id="themeIcon" href="#i-sun"></use></svg>
+        </button>
+        <a class="head-link" href="https://buildorastudio2023.github.io/Store/" target="_blank" rel="noopener">
+          Boutique <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"></use></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">Modération audio en direct</p>
+        <h1>Un micro propre,<br>même <em>en plein live.</em></h1>
+        <p class="lede">VoiceGuard écoute votre microphone dans le navigateur, repère les mots que vous avez listés et déclenche l'alerte de votre choix. Aucun compte, aucun serveur : tout reste sur votre machine.</p>
+        <ul class="hero-meta">
+          <li>Sans compte</li>
+          <li>Aucun enregistrement</li>
+          <li>Liste importable</li>
+        </ul>
+      </div>
+      <aside class="card hero-card">
+        <p class="card-kicker">En trois temps</p>
+        <ol class="steps">
+          <li>
+            <span class="step-n">01</span>
+            <div><strong>Listez vos mots</strong><p>Un mot, une expression, ou une liste importée. Accents et pluriels sont gérés.</p></div>
+          </li>
+          <li>
+            <span class="step-n">02</span>
+            <div><strong>Lancez la surveillance</strong><p>Le micro est analysé en direct. Un signal sur le canal nous dit que tout capte.</p></div>
+          </li>
+          <li>
+            <span class="step-n">03</span>
+            <div><strong>Choisissez l'alerte</strong><p>Bip, vibration, flash à l'écran. Et une transcription censurée pour vérifier d'un coup d'œil.</p></div>
+          </li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="container console" id="console" aria-label="Console de surveillance">
+      <div class="card monitor">
+        <div class="card-head">
+          <div>
+            <p class="card-kicker">Console</p>
+            <h2 class="card-title">Surveillance du micro</h2>
+          </div>
+          <span class="status-pill" id="statusPill" data-state="idle">
+            <span class="status-dot"></span>
+            <span id="statusText">En attente</span>
+          </span>
+        </div>
+
+        <div class="monitor-actions">
+          <button id="startBtn" class="btn btn-primary btn-lg" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use id="startIcon" href="#i-play"></use></svg>
+            <span id="startLabel">Démarrer la surveillance</span>
+          </button>
+          <button id="stopBtn" class="btn btn-ghost btn-lg" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stop"></use></svg>
+            <span>Arrêter</span>
+          </button>
+        </div>
+        <p class="monitor-hint" id="monitorHint">Préparation…</p>
+
+        <div class="scope-wrap">
+          <canvas id="scope" aria-hidden="true"></canvas>
+          <span class="scope-label"><span class="mono">MIC</span> · <span id="micState">inactif</span></span>
+        </div>
+
+        <div class="transcript-head">
+          <span class="label mono">Transcription</span>
+          <label class="toggle toggle-small">
+            <input type="checkbox" id="censorTranscript">
+            <span class="switch"></span>
+            <span>Censurer à l'écran</span>
+          </label>
+        </div>
+        <div class="transcript" id="transcript" aria-live="polite">
+          <span class="placeholder">La transcription s'affiche ici pendant la surveillance. Le champ ci-dessous permet de tester une phrase sans micro.</span>
+        </div>
+
+        <form class="test-phrase" id="testForm" autocomplete="off">
+          <input id="testInput" type="text" maxlength="300" placeholder="Tester une phrase sans micro — ex. : bonjour, insulte et code promo" aria-label="Phrase à tester">
+          <button class="btn btn-ghost" type="submit">Analyser</button>
+        </form>
+      </div>
+
+      <div class="card settings-card">
+        <div class="tabs" role="tablist" aria-label="Réglages">
+          <button role="tab" id="tab-words" aria-controls="panel-words" aria-selected="true" class="tab" type="button">
+            Mots <span class="tab-badge" id="wordCount">0</span>
+          </button>
+          <button role="tab" id="tab-alert" aria-controls="panel-alert" aria-selected="false" tabindex="-1" class="tab" type="button">Alerte</button>
+          <button role="tab" id="tab-options" aria-controls="panel-options" aria-selected="false" tabindex="-1" class="tab" type="button">Réglages</button>
+        </div>
+
+        <div id="panel-words" class="tab-panel" role="tabpanel" aria-labelledby="tab-words">
+          <form class="add-row" id="addForm" autocomplete="off">
+            <div class="add-field">
+              <label for="wordInput">Ajouter un mot ou une expression</label>
+              <input id="wordInput" type="text" maxlength="200" placeholder="ex. : code promo">
+            </div>
+            <button class="btn btn-primary" type="submit">Ajouter</button>
+          </form>
+
+          <div class="word-tools">
+            <span class="label mono">Listes prêtes</span>
+            <div class="preset-row">
+              <button class="chip-btn" type="button" data-preset="demo">Démo</button>
+              <button class="chip-btn" type="button" data-preset="fr">Vulgarités FR</button>
+              <button class="chip-btn" type="button" data-preset="en">Vulgarités EN</button>
+            </div>
+          </div>
+
+          <div class="word-list" id="wordList"></div>
+
+          <div class="word-footer">
+            <button class="link-btn" id="importBtn" type="button">Importer un fichier</button>
+            <button class="link-btn" id="exportBtn" type="button">Exporter la liste</button>
+            <button class="link-btn danger" id="clearWordsBtn" type="button">Tout effacer</button>
+            <input type="file" id="importFile" accept=".json,.txt,.csv,application/json,text/plain" hidden>
+          </div>
+          <p class="fine">Entrée ou virgule pour valider plusieurs mots d'un coup. Les doublons, les vides et les termes de plus de 100 caractères sont ignorés. Un astérisque en fin de mot (« insul* ») accepte toutes ses fins.</p>
+        </div>
+
+        <div id="panel-alert" class="tab-panel" role="tabpanel" aria-labelledby="tab-alert" hidden>
+          <label class="toggle toggle-row">
+            <input type="checkbox" id="soundEnabled">
+            <span class="switch"></span>
+            <span class="toggle-text"><strong>Bip sonore</strong><small>Sortie haut-parleurs ou casque</small></span>
+          </label>
+
+          <div class="control">
+            <div class="control-head"><label for="volume">Volume</label><span class="value mono" id="volumeValue">80 %</span></div>
+            <input id="volume" type="range" min="1" max="100" step="1" value="80">
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="duration">Durée d'un bip</label><span class="value mono" id="durationValue">550 ms</span></div>
+            <input id="duration" type="range" min="150" max="3000" step="50" value="550">
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="frequency">Fréquence</label><span class="value mono" id="frequencyValue">880 Hz</span></div>
+            <input id="frequency" type="range" min="300" max="2400" step="10" value="880">
+          </div>
+
+          <div class="control-grid">
+            <div class="control">
+              <label for="wave">Forme d'onde</label>
+              <select id="wave">
+                <option value="triangle">Triangle — clair</option>
+                <option value="sine">Sinus — doux</option>
+                <option value="square">Carré — sec</option>
+                <option value="sawtooth">Dent de scie — agressif</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="pattern">Motif</label>
+              <select id="pattern">
+                <option value="single">Bip simple</option>
+                <option value="double">Double bip</option>
+                <option value="triple">Triple bip</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggle-stack">
+            <label class="toggle"><input type="checkbox" id="vibrateEnabled"><span class="switch"></span><span>Vibration (mobile)</span></label>
+            <label class="toggle"><input type="checkbox" id="flashEnabled"><span class="switch"></span><span>Flash visuel à l'écran</span></label>
+          </div>
+
+          <div class="alert-test">
+            <button class="btn btn-ghost" type="button" id="testSoundBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-volume"></use></svg>
+              <span>Tester l'alerte</span>
+            </button>
+            <p class="fine">Astuce régie : le bip sort sur vos haut-parleurs. En direct, coupez-le dans OBS (ou baissez-le) et gardez le flash visuel.</p>
+          </div>
+        </div>
+
+        <div id="panel-options" class="tab-panel" role="tabpanel" aria-labelledby="tab-options" hidden>
+          <div class="control">
+            <label for="language">Langue de reconnaissance</label>
+            <select id="language">
+              <option value="fr-FR">Français (France)</option>
+              <option value="fr-CA">Français (Canada)</option>
+              <option value="en-US">English (US)</option>
+              <option value="en-GB">English (UK)</option>
+              <option value="es-ES">Español (España)</option>
+              <option value="de-DE">Deutsch</option>
+              <option value="it-IT">Italiano</option>
+              <option value="pt-BR">Português (Brasil)</option>
+              <option value="nl-NL">Nederlands</option>
+            </select>
+          </div>
+
+          <div class="toggle-stack">
+            <label class="toggle"><input type="checkbox" id="pluralsToggle"><span class="switch"></span><span>Reconnaître les pluriels (-s, -x)</span></label>
+            <label class="toggle"><input type="checkbox" id="fuzzyToggle"><span class="switch"></span><span>Tolérer une lettre d'écart (mots de 5 lettres et plus)</span></label>
+          </div>
+          <p class="fine">La tolérance rattrape les erreurs de transcription courantes (« connart » pour « connard »). Elle peut créer de rares faux positifs : à réserver aux listes courtes.</p>
+
+          <div class="reset-row">
+            <button class="link-btn" id="resetSettingsBtn" type="button">Réinitialiser les réglages</button>
+            <span class="fine-inline">La liste de mots est conservée.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container journal-section" aria-label="Journal des détections">
+      <div class="card journal-card">
+        <div class="card-head">
+          <div>
+            <p class="card-kicker">Journal</p>
+            <h2 class="card-title">Détections</h2>
+          </div>
+          <div class="journal-actions">
+            <button id="exportLogBtn" class="btn btn-ghost btn-sm" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg><span>Exporter CSV</span>
+            </button>
+            <button id="clearLogBtn" class="btn btn-ghost btn-sm" type="button">Vider</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Cette session</span><strong id="statSession">0</strong></div>
+          <div class="stat"><span class="stat-label">Depuis le début</span><strong id="statTotal">0</strong></div>
+          <div class="stat"><span class="stat-label">Terme le plus fréquent</span><strong id="statTop" class="stat-small">—</strong></div>
+        </div>
+
+        <div class="log" id="logList">
+          <div class="empty">Aucune détection pour l'instant. Lancez la surveillance ou testez une phrase pour voir le journal se remplir.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container compat-section" aria-label="Compatibilité">
+      <div class="card compat-card">
+        <div class="card-head">
+          <div>
+            <p class="card-kicker">Compatibilité</p>
+            <h2 class="card-title">Ce que votre navigateur sait faire</h2>
+          </div>
+          <span class="verdict" id="compatVerdict"></span>
+        </div>
+        <ul class="compat-grid" id="compatGrid"></ul>
+        <div class="compat-notes">
+          <p><strong>La reconnaissance vocale vient du navigateur, pas de VoiceGuard.</strong> Chrome et Edge (ordinateur et Android) l'implémentent correctement. Firefox ne l'implémente pas, et Safari sur iOS non plus — ce n'est pas un bug de notre côté.</p>
+          <p><strong>Chrome envoie l'audio à ses serveurs de reconnaissance.</strong> Le reste — liste, alertes, journal — ne quitte jamais votre machine. En cas de connexion instable, la surveillance reprend automatiquement.</p>
+          <p>Si la reconnaissance n'est pas disponible, le champ « Tester une phrase » reste utilisable pour vérifier votre liste et vos alertes.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="container foot-inner">
+      <p>VoiceGuard v2.0 — un projet <a href="https://buildorastudio2023.github.io/Store/" target="_blank" rel="noopener">Buildora Studio</a>. Liste, réglages et journal restent dans ce navigateur.</p>
+      <p class="mono">Sans compte · sans serveur</p>
+    </div>
+  </footer>
+
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

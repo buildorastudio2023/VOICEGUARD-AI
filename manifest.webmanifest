@@ -1,0 +1,19 @@
+{
+  "name": "VoiceGuard — modération audio en direct",
+  "short_name": "VoiceGuard",
+  "description": "Repère les mots que vous avez listés dans votre microphone et déclenche l'alerte de votre choix. Sans compte ni serveur.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0c0f",
+  "theme_color": "#0b0c0f",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
